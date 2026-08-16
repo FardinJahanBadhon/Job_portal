@@ -1,0 +1,49 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies (root + each workspace)
+node_modules/
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js (client/)
+client/.next/
+client/out/
+client/next-env.d.ts
+
+# server build output
+server/dist/
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (each workspace has its own; commit only the .example files)
+.env
+.env.local
+.env*.local
+server/.env
+client/.env.local
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+
+# local file storage (dev)
+uploads/
+server/uploads/

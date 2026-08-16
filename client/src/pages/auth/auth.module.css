@@ -1,0 +1,156 @@
+.wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-4);
+  background: linear-gradient(160deg, #000000 0%, #0a1730 45%, var(--palette-2) 100%);
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  padding: var(--space-6);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  color: var(--color-header-text);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.title {
+  margin-bottom: var(--space-1);
+  color: var(--color-header-text);
+}
+
+.subtitle {
+  color: var(--color-header-text-muted);
+  margin-bottom: var(--space-6);
+}
+
+.roleToggle {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.roleButton {
+  flex: 1;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-header-text-muted);
+  cursor: pointer;
+  font-weight: 600;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.roleButtonActive {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+/* Inputs inside the glass card: pill-shaped, translucent, light text.
+   Scoped via :global so the shared .field/.card utility classes elsewhere
+   in the app (job filters, profile forms) are unaffected. */
+.card :global(.field) {
+  margin-bottom: var(--space-4);
+}
+
+.card :global(.field) input,
+.card :global(.field) select {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--color-header-text);
+}
+
+.card :global(.field) input::placeholder {
+  color: var(--color-header-text-muted);
+}
+
+.card :global(.field) input:focus,
+.card :global(.field) select:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.passwordWrap {
+  position: relative;
+}
+
+.passwordWrap input {
+  padding-right: 44px !important;
+}
+
+.togglePassword {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--color-header-text-muted);
+  cursor: pointer;
+  border-radius: 999px;
+}
+
+.togglePassword:hover {
+  color: var(--color-header-text);
+}
+
+.checkboxField {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  font-size: 0.9rem;
+  color: var(--color-header-text-muted);
+}
+
+.checkboxField input {
+  width: auto;
+  accent-color: var(--color-accent);
+}
+
+.submitBtn {
+  width: 100%;
+  border-radius: 8px;
+  padding: var(--space-4) var(--space-4);
+  font-size: 1rem;
+}
+
+.footerLink {
+  margin-top: var(--space-4);
+  font-size: 0.9rem;
+  color: var(--color-header-text-muted);
+  text-align: center;
+}
+
+.footerLink a {
+  color: var(--color-header-text);
+  font-weight: 600;
+}
+
+.formError {
+  margin-bottom: var(--space-4);
+}
+
+.formSuccess {
+  margin-bottom: var(--space-4);
+  color: var(--color-success);
+}

@@ -1,0 +1,85 @@
+.seeker-shell {
+  display: flex;
+  flex: 1;
+  align-items: stretch;
+  background: linear-gradient(180deg, #000000 0%, #0a1730 35%, var(--palette-2) 100%);
+  color: var(--color-header-text);
+}
+
+.seeker-sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  padding: var(--space-6) var(--space-3);
+  background: rgba(255, 255, 255, 0.06);
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.seeker-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  position: sticky;
+  top: calc(56px + var(--space-4));
+}
+
+.seeker-nav-link {
+  padding: var(--space-3) var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--color-header-text-muted);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.seeker-nav-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-header-text);
+  text-decoration: none;
+}
+
+.seeker-nav-link.active {
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+
+.seeker-content {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-6) var(--space-6) var(--space-8);
+}
+
+.seeker-content-inner {
+  max-width: 960px;
+}
+
+/* Global .card/.job-row content keeps its own light background regardless of page —
+   reset text color back to the light-theme default so it stays readable there. */
+.seeker-shell .card {
+  color: var(--color-text);
+}
+
+.seeker-shell .job-row {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+@media (max-width: 800px) {
+  .seeker-shell {
+    flex-direction: column;
+  }
+
+  .seeker-sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .seeker-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    position: static;
+  }
+
+  .seeker-nav-link {
+    white-space: nowrap;
+  }
+}

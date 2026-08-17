@@ -1,0 +1,36 @@
+.completeness-meter.section {
+  padding: var(--space-6);
+}
+
+.completeness-meter .completeness-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.completeness-meter .completeness-track {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.completeness-meter .completeness-fill {
+  height: 100%;
+  background: var(--color-primary);
+  transition: width 0.3s ease;
+}
+
+.completeness-meter .completeness-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.completeness-meter .missing-list {
+  margin: var(--space-3) 0 0;
+  padding-left: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}

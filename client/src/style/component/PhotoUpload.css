@@ -1,0 +1,50 @@
+.photo-upload .section {
+  padding: var(--space-6);
+}
+
+.photo-upload .section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+
+.photo-upload .section-header h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.photo-upload .item-meta {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+.photo-upload .actions-row {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.photo-upload .photo-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.photo-upload .photo-preview {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.photo-upload .cropper-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  height: 300px;
+  background: #222;
+  border-radius: var(--radius-sm);
+}

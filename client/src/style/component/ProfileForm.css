@@ -1,0 +1,68 @@
+.profile-form.section {
+  padding: var(--space-6);
+}
+
+.profile-form .section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+
+.profile-form .section-header h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.profile-form .form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0 var(--space-4);
+}
+
+.profile-form .checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.9rem;
+}
+
+.profile-form .checkbox-item input {
+  width: auto;
+}
+
+.profile-form .actions-row {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.profile-form .view-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-4);
+}
+
+.profile-form .view-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.profile-form .view-field.view-field-wide {
+  grid-column: 1 / -1;
+}
+
+.profile-form .view-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--color-text-muted);
+}
+
+.profile-form .view-value {
+  font-size: 0.95rem;
+  color: var(--color-text);
+  white-space: pre-wrap;
+}

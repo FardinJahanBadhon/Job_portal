@@ -59,12 +59,12 @@ export async function expireOverdueJobs(): Promise<void> {
 
 export type JobSearchFilters = {
   q?: string;
-  categoryId?: string;
+  categoryId?: string[];
   districtId?: string;
   remote?: boolean;
-  employmentType?: string;
+  employmentType?: string[];
   experienceYears?: number;
-  educationLevel?: string;
+  educationLevel?: string[];
   salaryMin?: number;
   salaryMax?: number;
   postedWithin?: "24h" | "3d" | "7d" | "30d";
@@ -98,8 +98,8 @@ export async function searchPublicJobs(
     const like = `%${filters.q}%`;
     params.push(like, like, like, like);
   }
-  if (filters.categoryId) {
-    where.push("j.category_id = ?");
+  if (filters.categoryId?.length) {
+    where.push("j.category_id IN (?)");
     params.push(filters.categoryId);
   }
   if (filters.remote) {
@@ -108,8 +108,8 @@ export async function searchPublicJobs(
     where.push("j.district_id = ?");
     params.push(filters.districtId);
   }
-  if (filters.employmentType) {
-    where.push("j.employment_type = ?");
+  if (filters.employmentType?.length) {
+    where.push("j.employment_type IN (?)");
     params.push(filters.employmentType);
   }
   if (filters.experienceYears !== undefined) {
@@ -118,8 +118,8 @@ export async function searchPublicJobs(
     );
     params.push(filters.experienceYears, filters.experienceYears);
   }
-  if (filters.educationLevel) {
-    where.push("(j.education_level IS NULL OR j.education_level = ?)");
+  if (filters.educationLevel?.length) {
+    where.push("(j.education_level IS NULL OR j.education_level IN (?))");
     params.push(filters.educationLevel);
   }
   if (filters.salaryMin !== undefined) {

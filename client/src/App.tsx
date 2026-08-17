@@ -1,34 +1,35 @@
 import { Routes, Route } from "react-router-dom";
-import { RootLayout } from "./layout/RootLayout";
+import { RootLayout } from "./component/RootLayout";
+import { SeekerLayout } from "./component/SeekerLayout";
 import { ProtectedRoute } from "./lib/ProtectedRoute";
 import { GuestOnlyRoute } from "./lib/GuestOnlyRoute";
-import { HomePage } from "./pages/HomePage";
-import { JobSearchPage } from "./pages/jobs/JobSearchPage";
-import { JobDetailPage } from "./pages/jobs/JobDetailPage";
-import { CompanyProfilePage } from "./pages/companies/CompanyProfilePage";
-import { LoginPage } from "./pages/auth/LoginPage";
-import { RegisterPage } from "./pages/auth/RegisterPage";
-import { ForgotPasswordPage } from "./pages/auth/ForgotPasswordPage";
-import { ResetPasswordPage } from "./pages/auth/ResetPasswordPage";
-import { SeekerDashboardPage } from "./pages/seeker/SeekerDashboardPage";
-import { SeekerProfilePage } from "./pages/seeker/profile/SeekerProfilePage";
-import { SeekerSettingsPage } from "./pages/seeker/settings/SeekerSettingsPage";
-import { MyApplicationsPage } from "./pages/seeker/applications/MyApplicationsPage";
-import { SavedJobsPage } from "./pages/seeker/saved-jobs/SavedJobsPage";
-import { EmployerDashboardPage } from "./pages/employer/EmployerDashboardPage";
-import { EmployerCompanyPage } from "./pages/employer/company/EmployerCompanyPage";
-import { EmployerJobsPage } from "./pages/employer/jobs/EmployerJobsPage";
-import { NewJobPage } from "./pages/employer/jobs/new/NewJobPage";
-import { EditJobPage } from "./pages/employer/jobs/edit/EditJobPage";
-import { ApplicantListPage } from "./pages/employer/jobs/applicants/ApplicantListPage";
-import { ApplicantDetailPage } from "./pages/employer/jobs/applicants/ApplicantDetailPage";
-import { AdminDashboardPage } from "./pages/admin/AdminDashboardPage";
-import { AdminJobsPage } from "./pages/admin/jobs/AdminJobsPage";
-import { AdminCompaniesPage } from "./pages/admin/companies/AdminCompaniesPage";
-import { AdminFraudReportsPage } from "./pages/admin/fraud-reports/AdminFraudReportsPage";
-import { AdminUsersPage } from "./pages/admin/users/AdminUsersPage";
-import { AdminMasterDataPage } from "./pages/admin/master-data/AdminMasterDataPage";
-import { AdminAuditLogPage } from "./pages/admin/audit-log/AdminAuditLogPage";
+import { HomePage } from "./page/HomePage";
+import { JobSearchPage } from "./page/jobs/JobSearchPage";
+import { JobDetailPage } from "./page/jobs/JobDetailPage";
+import { CompanyProfilePage } from "./page/jobs/CompanyProfilePage";
+import { LoginPage } from "./page/auth/LoginPage";
+import { RegisterPage } from "./page/auth/RegisterPage";
+import { ForgotPasswordPage } from "./page/auth/ForgotPasswordPage";
+import { ResetPasswordPage } from "./page/auth/ResetPasswordPage";
+import { SeekerDashboardPage } from "./page/seeker/SeekerDashboardPage";
+import { SeekerProfilePage } from "./page/seeker/SeekerProfilePage";
+import { SeekerSettingsPage } from "./page/seeker/SeekerSettingsPage";
+import { MyApplicationsPage } from "./page/seeker/MyApplicationsPage";
+import { SavedJobsPage } from "./page/seeker/SavedJobsPage";
+import { EmployerDashboardPage } from "./page/employer/EmployerDashboardPage";
+import { EmployerCompanyPage } from "./page/employer/EmployerCompanyPage";
+import { EmployerJobsPage } from "./page/employer/EmployerJobsPage";
+import { NewJobPage } from "./page/employer/NewJobPage";
+import { EditJobPage } from "./page/employer/EditJobPage";
+import { ApplicantListPage } from "./page/employer/ApplicantListPage";
+import { ApplicantDetailPage } from "./page/employer/ApplicantDetailPage";
+import { AdminDashboardPage } from "./page/admin/AdminDashboardPage";
+import { AdminJobsPage } from "./page/admin/AdminJobsPage";
+import { AdminCompaniesPage } from "./page/admin/AdminCompaniesPage";
+import { AdminFraudReportsPage } from "./page/admin/AdminFraudReportsPage";
+import { AdminUsersPage } from "./page/admin/AdminUsersPage";
+import { AdminMasterDataPage } from "./page/admin/AdminMasterDataPage";
+import { AdminAuditLogPage } from "./page/admin/AdminAuditLogPage";
 
 export default function App() {
   return (
@@ -59,45 +60,18 @@ export default function App() {
         <Route path="/reset-password" element={<ResetPasswordPage />} />
 
         <Route
-          path="/seeker"
           element={
             <ProtectedRoute roles={["SEEKER"]}>
-              <SeekerDashboardPage />
+              <SeekerLayout />
             </ProtectedRoute>
           }
-        />
-        <Route
-          path="/seeker/profile"
-          element={
-            <ProtectedRoute roles={["SEEKER"]}>
-              <SeekerProfilePage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/seeker/settings"
-          element={
-            <ProtectedRoute roles={["SEEKER"]}>
-              <SeekerSettingsPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/seeker/applications"
-          element={
-            <ProtectedRoute roles={["SEEKER"]}>
-              <MyApplicationsPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/seeker/saved-jobs"
-          element={
-            <ProtectedRoute roles={["SEEKER"]}>
-              <SavedJobsPage />
-            </ProtectedRoute>
-          }
-        />
+        >
+          <Route path="/seeker" element={<SeekerDashboardPage />} />
+          <Route path="/seeker/profile" element={<SeekerProfilePage />} />
+          <Route path="/seeker/settings" element={<SeekerSettingsPage />} />
+          <Route path="/seeker/applications" element={<MyApplicationsPage />} />
+          <Route path="/seeker/saved-jobs" element={<SavedJobsPage />} />
+        </Route>
 
         <Route
           path="/employer"

@@ -1,0 +1,63 @@
+.company-profile-page {
+  padding: var(--space-6) 0 var(--space-8);
+}
+
+.company-profile-page .detail-header {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  margin-bottom: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.company-profile-page .detail-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.company-profile-page .job-card-meta {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.company-profile-page .section {
+  margin-bottom: var(--space-6);
+}
+
+.company-profile-page .job-card {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--color-text);
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(10, 31, 51, 0.06);
+  transition:
+    box-shadow 0.15s ease,
+    transform 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.company-profile-page .job-card:hover {
+  border-color: var(--color-accent);
+  box-shadow: 0 12px 28px rgba(10, 31, 51, 0.14);
+  transform: translateY(-2px);
+}
+
+.company-profile-page .job-card-title {
+  display: block;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--color-text);
+}
+
+.company-profile-page .job-card-title:hover {
+  color: var(--color-accent);
+  text-decoration: none;
+}

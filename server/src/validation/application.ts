@@ -12,16 +12,23 @@ export const applicationStatusSchema = z.object({
   status: z.enum(["SHORTLISTED", "MAYBE", "REJECTED"]),
 });
 
+const csvList = z
+  .string()
+  .optional()
+  .transform((v) => (v ? v.split(",").filter(Boolean) : undefined));
+
 export const jobSearchQuerySchema = z.object({
   q: z.string().trim().max(200).optional(),
-  categoryId: z.string().optional(),
+  categoryId: csvList,
   districtId: z.string().optional(),
   remote: z.coerce.boolean().optional(),
-  employmentType: z
-    .enum(["FULL_TIME", "PART_TIME", "CONTRACT", "INTERNSHIP", "FREELANCE"])
-    .optional(),
+  employmentType: csvList.pipe(
+    z.array(z.enum(["FULL_TIME", "PART_TIME", "CONTRACT", "INTERNSHIP", "FREELANCE"])).optional(),
+  ),
   experienceYears: z.coerce.number().int().min(0).max(50).optional(),
-  educationLevel: z.enum(["SSC", "HSC", "DIPLOMA", "BACHELORS", "MASTERS", "PHD"]).optional(),
+  educationLevel: csvList.pipe(
+    z.array(z.enum(["SSC", "HSC", "DIPLOMA", "BACHELORS", "MASTERS", "PHD"])).optional(),
+  ),
   salaryMin: z.coerce.number().int().min(0).optional(),
   salaryMax: z.coerce.number().int().min(0).optional(),
   postedWithin: z.enum(["24h", "3d", "7d", "30d"]).optional(),

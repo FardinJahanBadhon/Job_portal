@@ -1,0 +1,93 @@
+.login-page {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-4);
+  background: linear-gradient(160deg, #000000 0%, #0a1730 45%, var(--palette-2) 100%);
+}
+
+.login-page .card {
+  width: 100%;
+  max-width: 420px;
+  padding: var(--space-6);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  color: var(--color-header-text);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.login-page .title {
+  margin-bottom: var(--space-1);
+  color: var(--color-header-text);
+}
+
+.login-page .subtitle {
+  color: var(--color-header-text-muted);
+  margin-bottom: var(--space-6);
+}
+
+.login-page .card .field {
+  margin-bottom: var(--space-4);
+}
+
+.login-page .card .field input,
+.login-page .card .field select {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--color-header-text);
+}
+
+.login-page .card .field input::placeholder {
+  color: var(--color-header-text-muted);
+}
+
+.login-page .card .field input:focus,
+.login-page .card .field select:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.login-page .checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  font-size: 0.9rem;
+  color: var(--color-header-text-muted);
+}
+
+.login-page .checkbox-field input {
+  width: auto;
+  accent-color: var(--color-accent);
+}
+
+.login-page .submit-btn {
+  width: 100%;
+  border-radius: 8px;
+  padding: var(--space-4) var(--space-4);
+  font-size: 1rem;
+}
+
+.login-page .footer-link {
+  margin-top: var(--space-4);
+  font-size: 0.9rem;
+  color: var(--color-header-text-muted);
+  text-align: center;
+}
+
+.login-page .footer-link a {
+  color: var(--color-header-text);
+  font-weight: 600;
+}
+
+.login-page .form-error {
+  margin-bottom: var(--space-4);
+}

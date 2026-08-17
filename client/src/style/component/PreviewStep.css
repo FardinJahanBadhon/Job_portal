@@ -1,0 +1,8 @@
+.preview-step {
+  padding: var(--space-6);
+}
+
+.preview-step .preview-meta {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-4);
+}

@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { apiFetch, apiUrl } from "../../lib/api";
 import type { Company, District } from "../../lib/types";
+import { VerificationBadge } from "../../component/VerificationBadge";
 import "../../style/employer/EmployerCompanyPage.css";
 
 const DOC_TYPES = [
@@ -9,16 +10,6 @@ const DOC_TYPES = [
   { value: "rjsc_certificate", label: "RJSC Certificate" },
   { value: "bin_tin", label: "BIN/TIN" },
 ];
-
-function VerificationBadge({ status }: { status: Company["verificationStatus"] }) {
-  const map = {
-    VERIFIED: { cls: "badge-success", label: "Verified" },
-    PENDING: { cls: "badge-warning", label: "Verification pending" },
-    REJECTED: { cls: "badge-danger", label: "Verification rejected" },
-  } as const;
-  const info = map[status];
-  return <span className={`badge ${info.cls}`}>{info.label}</span>;
-}
 
 export function EmployerCompanyPage() {
   const [company, setCompany] = useState<Company | null>(null);

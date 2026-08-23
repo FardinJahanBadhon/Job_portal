@@ -100,6 +100,37 @@ export async function withdrawApplication(
   return result.affectedRows > 0;
 }
 
+export type RecentApplication = {
+  id: string;
+  seekerName: string;
+  jobTitle: string;
+  companyName: string;
+  status: ApplicationStatus;
+  appliedAt: string;
+};
+
+export async function listRecentApplications(limit: number): Promise<RecentApplication[]> {
+  const [rows] = await pool.query<RowDataPacket[]>(
+    `SELECT a.id, sp.full_name as seekerName, j.title as jobTitle, c.name as companyName,
+       a.status, a.applied_at as appliedAt
+     FROM applications a
+     JOIN seeker_profiles sp ON sp.id = a.seeker_profile_id
+     JOIN jobs j ON j.id = a.job_id
+     JOIN companies c ON c.id = j.company_id
+     ORDER BY a.applied_at DESC
+     LIMIT ?`,
+    [limit],
+  );
+  return rows.map((r) => ({
+    id: r.id as string,
+    seekerName: r.seekerName as string,
+    jobTitle: r.jobTitle as string,
+    companyName: r.companyName as string,
+    status: r.status as ApplicationStatus,
+    appliedAt: r.appliedAt as string,
+  }));
+}
+
 export async function countApplicantsForJob(jobId: string): Promise<number> {
   const [rows] = await pool.query<RowDataPacket[]>(
     "SELECT COUNT(*) as total FROM applications WHERE job_id = ?",
@@ -114,6 +145,41 @@ export async function countApplicationsSince(since: Date): Promise<number> {
     [since],
   );
   return rows[0].total as number;
+}
+
+export async function countApplicationsBetween(start: Date, end: Date): Promise<number> {
+  const [rows] = await pool.query<RowDataPacket[]>(
+    "SELECT COUNT(*) as total FROM applications WHERE applied_at >= ? AND applied_at < ?",
+    [start, end],
+  );
+  return rows[0].total as number;
+}
+
+export async function countApplicationsByMonth(
+  months: number,
+): Promise<{ month: string; count: number }[]> {
+  const since = new Date();
+  since.setMonth(since.getMonth() - (months - 1), 1);
+  since.setHours(0, 0, 0, 0);
+
+  const [rows] = await pool.query<RowDataPacket[]>(
+    `SELECT DATE_FORMAT(applied_at, '%Y-%m') as month, COUNT(*) as total
+     FROM applications
+     WHERE applied_at >= ?
+     GROUP BY month
+     ORDER BY month`,
+    [since],
+  );
+  const counts = new Map(rows.map((r) => [r.month as string, r.total as number]));
+
+  const result: { month: string; count: number }[] = [];
+  const cursor = new Date(since);
+  for (let i = 0; i < months; i++) {
+    const key = `${cursor.getFullYear()}-${String(cursor.getMonth() + 1).padStart(2, "0")}`;
+    result.push({ month: key, count: counts.get(key) ?? 0 });
+    cursor.setMonth(cursor.getMonth() + 1);
+  }
+  return result;
 }
 
 export type ApplicantListItem = ApplicationRow & {

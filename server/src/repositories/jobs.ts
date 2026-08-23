@@ -424,3 +424,48 @@ export async function countJobsByStatus(status: JobStatus): Promise<number> {
   );
   return rows[0].total as number;
 }
+
+export type TopJob = {
+  id: string;
+  title: string;
+  slug: string;
+  companyName: string;
+  applicantCount: number;
+};
+
+export async function listTopJobsByApplicants(limit: number): Promise<TopJob[]> {
+  const [rows] = await pool.query<RowDataPacket[]>(
+    `SELECT j.id, j.title, j.slug, c.name as companyName, COUNT(a.id) as applicantCount
+     FROM jobs j
+     JOIN companies c ON c.id = j.company_id
+     LEFT JOIN applications a ON a.job_id = j.id
+     WHERE j.status = 'PUBLISHED'
+     GROUP BY j.id, j.title, j.slug, c.name
+     ORDER BY applicantCount DESC
+     LIMIT ?`,
+    [limit],
+  );
+  return rows.map((r) => ({
+    id: r.id as string,
+    title: r.title as string,
+    slug: r.slug as string,
+    companyName: r.companyName as string,
+    applicantCount: r.applicantCount as number,
+  }));
+}
+
+export async function countPublishedJobsByCategory(
+  limit: number,
+): Promise<{ categoryName: string; count: number }[]> {
+  const [rows] = await pool.query<RowDataPacket[]>(
+    `SELECT c.name as categoryName, COUNT(*) as total
+     FROM jobs j
+     JOIN categories c ON c.id = j.category_id
+     WHERE j.status = 'PUBLISHED'
+     GROUP BY c.id, c.name
+     ORDER BY total DESC
+     LIMIT ?`,
+    [limit],
+  );
+  return rows.map((r) => ({ categoryName: r.categoryName as string, count: r.total as number }));
+}

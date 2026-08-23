@@ -282,6 +282,27 @@ export type AdminDashboard = {
   pendingJobModeration: number;
   pendingCompanyVerification: number;
   openFraudReports: number;
+  totalUsers: number;
+  activeUsers: number;
+  applicationsByMonth: { month: string; count: number }[];
+  jobsByCategory: { categoryName: string; count: number }[];
+  topJobs: {
+    id: string;
+    title: string;
+    slug: string;
+    companyName: string;
+    applicantCount: number;
+  }[];
+  recentApplications: {
+    id: string;
+    seekerName: string;
+    jobTitle: string;
+    companyName: string;
+    status: "SUBMITTED" | "VIEWED" | "SHORTLISTED" | "MAYBE" | "REJECTED" | "WITHDRAWN";
+    appliedAt: string;
+  }[];
+  signupsWeekChangePct: number | null;
+  applicationsMonthChangePct: number | null;
 };
 
 export type AuditLogEntry = {

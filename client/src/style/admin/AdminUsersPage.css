@@ -30,3 +30,69 @@
   color: var(--color-text-muted);
   font-size: 0.85rem;
 }
+
+.admin-users-page .user-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.admin-users-page .user-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-header-text-muted);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.admin-users-page .user-action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.admin-users-page .action-impersonate:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--color-header-text);
+}
+
+.admin-users-page .action-suspend {
+  border-color: rgba(179, 114, 10, 0.5);
+  color: #e0a530;
+}
+
+.admin-users-page .action-suspend:hover:not(:disabled) {
+  background: rgba(179, 114, 10, 0.22);
+  border-color: #e0a530;
+  color: #f4c563;
+}
+
+.admin-users-page .action-ban {
+  border-color: rgba(201, 48, 44, 0.5);
+  color: #ef6a63;
+}
+
+.admin-users-page .action-ban:hover:not(:disabled) {
+  background: rgba(201, 48, 44, 0.22);
+  border-color: #ef6a63;
+  color: #ff8b85;
+}
+
+.admin-users-page .action-reactivate {
+  border-color: rgba(26, 127, 78, 0.5);
+  color: #3fc986;
+}
+
+.admin-users-page .action-reactivate:hover:not(:disabled) {
+  background: rgba(26, 127, 78, 0.22);
+  border-color: #3fc986;
+  color: #6bdca6;
+}

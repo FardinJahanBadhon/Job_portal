@@ -20,7 +20,7 @@ export function AdminJobsPage() {
 
   const [jobs, setJobs] = useState<AdminJob[]>([]);
   const [reasons, setReasons] = useState<string[]>([]);
-  const [q, setQ] = useState("");
+  const [q, setQ] = useState(() => searchParams.get("q") ?? "");
   const [loading, setLoading] = useState(true);
   const [rejectingId, setRejectingId] = useState<string | null>(null);
   const [rejectReason, setRejectReason] = useState("");

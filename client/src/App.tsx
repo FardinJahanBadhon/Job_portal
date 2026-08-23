@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 import { RootLayout } from "./component/RootLayout";
 import { SeekerLayout } from "./component/SeekerLayout";
+import { AdminLayout } from "./component/AdminLayout";
 import { ProtectedRoute } from "./lib/ProtectedRoute";
 import { GuestOnlyRoute } from "./lib/GuestOnlyRoute";
 import { HomePage } from "./page/HomePage";
@@ -130,62 +131,22 @@ export default function App() {
           }
         />
 
-        <Route
-          path="/admin"
-          element={
-            <ProtectedRoute roles={["ADMIN"]}>
-              <AdminDashboardPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/admin/jobs"
-          element={
-            <ProtectedRoute roles={["ADMIN"]}>
-              <AdminJobsPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/admin/companies"
-          element={
-            <ProtectedRoute roles={["ADMIN"]}>
-              <AdminCompaniesPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/admin/fraud-reports"
-          element={
-            <ProtectedRoute roles={["ADMIN"]}>
-              <AdminFraudReportsPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/admin/users"
-          element={
-            <ProtectedRoute roles={["ADMIN"]}>
-              <AdminUsersPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/admin/master-data"
-          element={
-            <ProtectedRoute roles={["ADMIN"]}>
-              <AdminMasterDataPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/admin/audit-log"
-          element={
-            <ProtectedRoute roles={["ADMIN"]}>
-              <AdminAuditLogPage />
-            </ProtectedRoute>
-          }
-        />
+      </Route>
+
+      <Route
+        element={
+          <ProtectedRoute roles={["ADMIN"]}>
+            <AdminLayout />
+          </ProtectedRoute>
+        }
+      >
+        <Route path="/admin" element={<AdminDashboardPage />} />
+        <Route path="/admin/jobs" element={<AdminJobsPage />} />
+        <Route path="/admin/companies" element={<AdminCompaniesPage />} />
+        <Route path="/admin/fraud-reports" element={<AdminFraudReportsPage />} />
+        <Route path="/admin/users" element={<AdminUsersPage />} />
+        <Route path="/admin/master-data" element={<AdminMasterDataPage />} />
+        <Route path="/admin/audit-log" element={<AdminAuditLogPage />} />
       </Route>
     </Routes>
   );

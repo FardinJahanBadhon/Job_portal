@@ -107,3 +107,23 @@ export async function countSignupsSince(since: Date): Promise<number> {
   );
   return rows[0].total as number;
 }
+
+export async function countSignupsBetween(start: Date, end: Date): Promise<number> {
+  const [rows] = await pool.query<RowDataPacket[]>(
+    "SELECT COUNT(*) as total FROM users WHERE created_at >= ? AND created_at < ?",
+    [start, end],
+  );
+  return rows[0].total as number;
+}
+
+export async function countUsers(): Promise<number> {
+  const [rows] = await pool.query<RowDataPacket[]>("SELECT COUNT(*) as total FROM users");
+  return rows[0].total as number;
+}
+
+export async function countActiveUsers(): Promise<number> {
+  const [rows] = await pool.query<RowDataPacket[]>(
+    "SELECT COUNT(*) as total FROM users WHERE status = 'ACTIVE'",
+  );
+  return rows[0].total as number;
+}

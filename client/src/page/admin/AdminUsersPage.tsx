@@ -12,6 +12,43 @@ const STATUS_BADGE: Record<AdminUser["status"], string> = {
   BANNED: "badge-danger",
 };
 
+function ImpersonateIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+      <path d="M10 17l5-5-5-5" />
+      <path d="M15 12H3" />
+    </svg>
+  );
+}
+
+function SuspendIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="6" y="4" width="4" height="16" rx="1" />
+      <rect x="14" y="4" width="4" height="16" rx="1" />
+    </svg>
+  );
+}
+
+function BanIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M5.5 5.5l13 13" />
+    </svg>
+  );
+}
+
+function ReactivateIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 12a9 9 0 1 1 3 6.7" />
+      <path d="M3 21v-6h6" />
+    </svg>
+  );
+}
+
 export function AdminUsersPage() {
   const navigate = useNavigate();
   const { refresh } = useAuth();
@@ -100,47 +137,54 @@ export function AdminUsersPage() {
               {u.deactivatedAt ? " · deactivated" : ""}
             </div>
           </div>
-          <div className="" style={{ alignItems: "center", gap: "var(--space-2)" }}>
+          <div className="user-actions">
             <span className={`badge ${STATUS_BADGE[u.status]}`}>{u.status}</span>
             {u.role !== "ADMIN" && (
               <button
                 type="button"
-                className="btn btn-secondary"
+                className="user-action-btn action-impersonate"
                 onClick={() => handleImpersonate(u.id)}
                 disabled={busyId === u.id}
+                title="Impersonate"
+                aria-label="Impersonate"
               >
-                Impersonate
+                <ImpersonateIcon />
               </button>
             )}
             {u.status !== "SUSPENDED" && (
               <button
                 type="button"
-                className="btn btn-secondary"
+                className="user-action-btn action-suspend"
                 onClick={() => handleAction(u.id, "suspend")}
                 disabled={busyId === u.id}
+                title="Suspend"
+                aria-label="Suspend"
               >
-                Suspend
+                <SuspendIcon />
               </button>
             )}
             {u.status !== "BANNED" && (
               <button
                 type="button"
-                className="btn btn-secondary"
-                style={{ color: "var(--color-danger)", borderColor: "var(--color-danger)" }}
+                className="user-action-btn action-ban"
                 onClick={() => handleAction(u.id, "ban")}
                 disabled={busyId === u.id}
+                title="Ban"
+                aria-label="Ban"
               >
-                Ban
+                <BanIcon />
               </button>
             )}
             {u.status !== "ACTIVE" && (
               <button
                 type="button"
-                className="btn btn-secondary"
+                className="user-action-btn action-reactivate"
                 onClick={() => handleAction(u.id, "reactivate")}
                 disabled={busyId === u.id}
+                title="Reactivate"
+                aria-label="Reactivate"
               >
-                Reactivate
+                <ReactivateIcon />
               </button>
             )}
           </div>

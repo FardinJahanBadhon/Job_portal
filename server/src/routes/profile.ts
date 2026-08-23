@@ -6,6 +6,7 @@ import {
   updateSeekerProfileCore,
   setNidPassport,
   setProfilePhoto,
+  setProfileCv,
   setProfileCompleteness,
   getPreferredEmploymentTypes,
   setPreferredEmploymentTypes,
@@ -57,6 +58,17 @@ const upload = multer({
   fileFilter: (_req, file, cb) => {
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.mimetype)) {
       cb(new Error("Only JPEG, PNG, or WebP images are allowed"));
+      return;
+    }
+    cb(null, true);
+  },
+});
+
+const uploadCv = multer({
+  limits: { fileSize: 10 * 1024 * 1024 },
+  fileFilter: (_req, file, cb) => {
+    if (file.mimetype !== "application/pdf") {
+      cb(new Error("Only PDF files are allowed, so it can be viewed in the browser"));
       return;
     }
     cb(null, true);
@@ -128,6 +140,8 @@ async function buildFullProfile(userId: string) {
     permanentAddress: profile.permanent_address,
     districtId: profile.district_id,
     photoUrl: profile.photo_url,
+    cvUrl: profile.cv_url,
+    cvOriginalName: profile.cv_original_name,
     headline: profile.headline,
     careerObjective: profile.career_objective,
     expectedSalaryMin: profile.expected_salary_min,
@@ -240,6 +254,21 @@ profileRouter.post("/photo", upload.single("photo"), async (req, res) => {
 
   const url = await storage.save(req.file.buffer, req.file.originalname, "photos");
   await setProfilePhoto(profile.id, url);
+
+  res.json(await buildFullProfile(req.user!.id));
+});
+
+profileRouter.post("/cv-upload", uploadCv.single("cv"), async (req, res) => {
+  const profile = await getOwnProfile(req, res);
+  if (!profile) return;
+
+  if (!req.file) {
+    res.status(400).json({ error: "No file uploaded" });
+    return;
+  }
+
+  const url = await storage.save(req.file.buffer, req.file.originalname, "cvs");
+  await setProfileCv(profile.id, url, req.file.originalname);
 
   res.json(await buildFullProfile(req.user!.id));
 });

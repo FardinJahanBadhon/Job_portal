@@ -1,0 +1,30 @@
+.cv-upload.section {
+  padding: var(--space-6);
+}
+
+.cv-upload .section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+
+.cv-upload .section-header h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.cv-upload .item-meta {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  margin-bottom: var(--space-4);
+}
+
+.cv-upload .field {
+  margin-bottom: 0;
+}
+
+.cv-upload .cv-current {
+  margin-bottom: var(--space-3);
+  font-size: 0.9rem;
+}

@@ -7,6 +7,7 @@ export type AuthUser = {
   email: string;
   role: Role;
   status?: string;
+  name?: string | null;
   impersonating?: boolean;
 };
 

@@ -59,6 +59,8 @@ export type SeekerProfile = {
   permanentAddress: string | null;
   districtId: string | null;
   photoUrl: string | null;
+  cvUrl: string | null;
+  cvOriginalName: string | null;
   headline: string | null;
   careerObjective: string | null;
   expectedSalaryMin: number | null;

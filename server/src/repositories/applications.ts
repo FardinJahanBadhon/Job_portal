@@ -75,6 +75,20 @@ export async function setApplicationStatus(
   );
 }
 
+export async function reviveApplication(
+  id: string,
+  coverLetter: string | null,
+  cvSnapshotUrl: string,
+): Promise<void> {
+  await pool.query(
+    `UPDATE applications
+     SET status = 'SUBMITTED', cover_letter = ?, cv_snapshot_url = ?,
+         applied_at = NOW(), status_updated_at = NOW()
+     WHERE id = ?`,
+    [coverLetter, cvSnapshotUrl, id],
+  );
+}
+
 export async function withdrawApplication(
   id: string,
   seekerProfileId: string,

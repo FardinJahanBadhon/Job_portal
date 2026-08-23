@@ -42,6 +42,8 @@ export type SeekerProfileRow = {
   permanent_address: string | null;
   district_id: string | null;
   photo_url: string | null;
+  cv_url: string | null;
+  cv_original_name: string | null;
   headline: string | null;
   career_objective: string | null;
   expected_salary_min: number | null;

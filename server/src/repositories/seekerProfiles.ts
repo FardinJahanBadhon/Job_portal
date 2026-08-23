@@ -107,6 +107,17 @@ export async function setProfilePhoto(profileId: string, photoUrl: string): Prom
   ]);
 }
 
+export async function setProfileCv(
+  profileId: string,
+  cvUrl: string,
+  originalName: string,
+): Promise<void> {
+  await pool.query(
+    "UPDATE seeker_profiles SET cv_url = ?, cv_original_name = ? WHERE id = ?",
+    [cvUrl, originalName, profileId],
+  );
+}
+
 export async function setProfileCompleteness(
   profileId: string,
   completeness: number,

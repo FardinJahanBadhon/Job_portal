@@ -66,7 +66,7 @@ export function RootLayout() {
             {user ? (
               <>
                 <Link to={dashboardPathForRole(user.role)} className="nav-link">
-                  {user.email}
+                  {user.name || user.email}
                 </Link>
                 <LogoutButton />
               </>

@@ -6,6 +6,14 @@
   color: var(--color-header-text);
 }
 
+.seeker-shell-inner {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
 .seeker-sidebar {
   width: 220px;
   flex-shrink: 0;
@@ -63,7 +71,7 @@
 }
 
 @media (max-width: 800px) {
-  .seeker-shell {
+  .seeker-shell-inner {
     flex-direction: column;
   }
 

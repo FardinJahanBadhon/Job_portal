@@ -1,4 +1,5 @@
 import "dotenv/config";
+import path from "node:path";
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
@@ -31,7 +32,16 @@ const clientUrl = process.env.CLIENT_URL ?? "http://localhost:3000";
 app.use(cors({ origin: clientUrl, credentials: true }));
 app.use(express.json());
 app.use(cookieParser());
-app.use("/uploads", express.static(UPLOADS_ROOT));
+app.use(
+  "/uploads",
+  express.static(UPLOADS_ROOT, {
+    setHeaders: (res, filePath) => {
+      if (filePath.startsWith(path.join(UPLOADS_ROOT, "cvs") + path.sep)) {
+        res.setHeader("Content-Disposition", "inline");
+      }
+    },
+  }),
+);
 
 app.use("/api/health", healthRouter);
 app.use("/api/auth", authRouter);

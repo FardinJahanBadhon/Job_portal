@@ -18,8 +18,8 @@ import {
   reactivateUser,
   updateUserPassword,
 } from "../repositories/users.js";
-import { createSeekerProfile } from "../repositories/seekerProfiles.js";
-import { createCompany } from "../repositories/companies.js";
+import { createSeekerProfile, getSeekerProfileByUserId } from "../repositories/seekerProfiles.js";
+import { createCompany, getCompanyByOwnerId } from "../repositories/companies.js";
 import { requireAuth } from "../middleware/requireAuth.js";
 
 export const authRouter = Router();
@@ -118,11 +118,22 @@ authRouter.get("/me", requireAuth, async (req, res) => {
     res.status(404).json({ error: "User not found" });
     return;
   }
+
+  let name: string | null = null;
+  if (user.role === "SEEKER") {
+    const profile = await getSeekerProfileByUserId(user.id);
+    name = profile?.full_name ?? null;
+  } else if (user.role === "EMPLOYER") {
+    const company = await getCompanyByOwnerId(user.id);
+    name = company?.name ?? null;
+  }
+
   res.json({
     id: user.id,
     email: user.email,
     role: user.role,
     status: user.status,
+    name,
     impersonating: Boolean(req.cookies?.[IMPERSONATOR_COOKIE]),
   });
 });

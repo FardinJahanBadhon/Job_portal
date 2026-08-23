@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { apiFetch, apiUrl } from "../../lib/api";
 import type { Category, District, SeekerProfile } from "../../lib/types";
 import { CompletenessMeter } from "../../component/CompletenessMeter";
+import { CvUpload } from "../../component/CvUpload";
 import { PhotoUpload } from "../../component/PhotoUpload";
 import { ProfileForm } from "../../component/ProfileForm";
 import { PreferencesSection } from "../../component/PreferencesSection";
@@ -70,6 +71,8 @@ export function SeekerProfilePage() {
         percentage={profile.profileCompleteness}
         missingSections={profile.missingSections}
       />
+
+      <CvUpload profile={profile} onSaved={load} />
 
       <PhotoUpload photoUrl={profile.photoUrl} onUploaded={load} />
 

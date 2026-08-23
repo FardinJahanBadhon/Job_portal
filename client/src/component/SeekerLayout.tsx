@@ -13,25 +13,27 @@ const NAV_ITEMS = [
 export function SeekerLayout() {
   return (
     <div className="seeker-shell">
-      <aside className="seeker-sidebar">
-        <nav className="seeker-nav">
-          {NAV_ITEMS.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              className={({ isActive }) => `seeker-nav-link${isActive ? " active" : ""}`}
-            >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
-      </aside>
-      <main className="seeker-content">
-        <div className="seeker-content-inner">
-          <Outlet />
-        </div>
-      </main>
+      <div className="seeker-shell-inner">
+        <aside className="seeker-sidebar">
+          <nav className="seeker-nav">
+            {NAV_ITEMS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) => `seeker-nav-link${isActive ? " active" : ""}`}
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+        </aside>
+        <main className="seeker-content">
+          <div className="seeker-content-inner">
+            <Outlet />
+          </div>
+        </main>
+      </div>
     </div>
   );
 }

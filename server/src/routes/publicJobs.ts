@@ -11,6 +11,7 @@ import { getSeekerProfileByUserId } from "../repositories/seekerProfiles.js";
 import {
   createApplication,
   findApplication,
+  reviveApplication,
 } from "../repositories/applications.js";
 import { saveJob, unsaveJob, isJobSaved } from "../repositories/savedJobs.js";
 import { createFraudReport } from "../repositories/fraudReports.js";
@@ -119,7 +120,7 @@ publicJobsRouter.post("/:id/apply", requireAuth, requireRole("SEEKER"), async (r
   }
 
   const existing = await findApplication(job.id, profile.id);
-  if (existing) {
+  if (existing && existing.status !== "WITHDRAWN") {
     res.status(409).json({ error: "You've already applied to this job" });
     return;
   }
@@ -127,6 +128,12 @@ publicJobsRouter.post("/:id/apply", requireAuth, requireRole("SEEKER"), async (r
   const cvData = await buildCvData(req.user!.id);
   const pdf = await generateCvPdf(cvData!);
   const cvUrl = await storage.save(pdf, "cv.pdf", "cv-snapshots");
+
+  if (existing) {
+    await reviveApplication(existing.id, parsed.data.coverLetter ?? null, cvUrl);
+    res.status(201).json({ id: existing.id, message: "Application submitted." });
+    return;
+  }
 
   const applicationId = await createApplication(
     job.id,
